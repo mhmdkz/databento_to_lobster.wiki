@@ -123,6 +123,7 @@ Depending on how many book levels are requested, events that fall outside the le
 **Memory usage.** To keep the converter fast, all events and order book snapshots are held in RAM during conversion. Memory use therefore grows with the instrument's activity and with the number of levels extracted, and it can become very high for liquid instruments or deep books. Check your available memory before running large files.
 
 **Input requirements.** The converter works on a single-instrument local file. The file must contain the instrument's entire session, starting from its first Book Clear message, because the order book is rebuilt from that point. If the file starts later or contains more than one instrument, the reconstructed book will be wrong and the results will be invalid.
+
 ---
 
 ## 7. Output
