@@ -9,7 +9,7 @@ Databento's NASDAQ TotalView-ITCH market-by-order (MBO) data is converted into L
 3. [Target format: LOBSTER](#3-target-format-lobster)
 4. [Conversion pipeline](#4-conversion-pipeline)
 5. [Event mapping reference](#5-event-mapping-reference)
-6. [Special cases](#6-special-cases)
+6. [Special cases](#6-special-cases and Warnings)
 7. [Output](#7-output)
 
 ---
@@ -117,13 +117,6 @@ Depending on how many book levels are requested, events that fall outside the le
 - **Hidden executions.** NASDAQ reports matches against non-displayed orders without revealing the passive order, which is why these appear as Trade records with side None. After 2018, all these messages are assigned to buy-messages regardless of their execution side. They map to LOBSTER type 5.
 - **Cross trades.** If no shares are matched during a cross event, Databento omits the Trade message (non-printable *Order Executed with Price*) and records as a bulk only in its statistics schema. Right now they are labeled as the hidden order (event 5) category and users should manually assign it's side or exclude it from output data using the statistics.
 - **Trading halts.** None of the instruments used in this project had a trading halt, so no halt processing (LOBSTER type 7) is implemented.
-
----
-
-## 7. Output
-
-The result is nanosecond-precision, exchange-time, post-event order book data. Each message row is paired with an order book snapshot taken immediately after that event, and the number of levels in each snapshot follows the level count you request.
-
 ---
 
 ## Warnings
@@ -131,5 +124,12 @@ The result is nanosecond-precision, exchange-time, post-event order book data. E
 **Memory usage.** To keep the converter fast, all events and order book snapshots are held in RAM during conversion. Memory use therefore grows with the instrument's activity and with the number of levels extracted, and it can become very high for liquid instruments or deep books. Check your available memory before running large files.
 
 **Input requirements.** The converter works on a single-instrument local file. The file must contain the instrument's entire session, starting from its first Book Clear message, because the order book is rebuilt from that point. If the file starts later or contains more than one instrument, the reconstructed book will be wrong and the results will be invalid.
+---
+
+## 7. Output
+
+The result is nanosecond-precision, exchange-time, post-event order book data. Each message row is paired with an order book snapshot taken immediately after that event, and the number of levels in each snapshot follows the level count you request.
+
+
 
 ---
