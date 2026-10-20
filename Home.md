@@ -9,7 +9,7 @@ Databento's NASDAQ TotalView-ITCH market-by-order (MBO) data is converted into L
 3. [Target format: LOBSTER](#3-target-format-lobster)
 4. [Conversion pipeline](#4-conversion-pipeline)
 5. [Event mapping reference](#5-event-mapping-reference)
-6. [Special cases](#6-special-cases and Warnings)
+6. [Special cases and Warnings](#6-special-cases)
 7. [Output](#7-output)
 
 ---
@@ -117,7 +117,6 @@ Depending on how many book levels are requested, events that fall outside the le
 - **Hidden executions.** NASDAQ reports matches against non-displayed orders without revealing the passive order, which is why these appear as Trade records with side None. After 2018, all these messages are assigned to buy-messages regardless of their execution side. They map to LOBSTER type 5.
 - **Cross trades.** If no shares are matched during a cross event, Databento omits the Trade message (non-printable *Order Executed with Price*) and records as a bulk only in its statistics schema. Right now they are labeled as the hidden order (event 5) category and users should manually assign it's side or exclude it from output data using the statistics.
 - **Trading halts.** None of the instruments used in this project had a trading halt, so no halt processing (LOBSTER type 7) is implemented.
----
 
 ## Warnings
 
